@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche Transports en Commun - GoDifferent</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+    
+    .header .subtitle {
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    .content {
+      padding: 25px;
+    }
+    
+    .stat-box {
+      background: #fce4ec;
+      border-left: 4px solid #e91e63;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 0 10px 10px 0;
+    }
+    
+    .stat-box .number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #c2185b;
+    }
+    
+    .section {
+      margin-bottom: 25px;
+    }
+    
+    .section h2 {
+      font-size: 1.2rem;
+      color: #c2185b;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .benefit-list {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .benefit-list ul {
+      list-style: none;
+      font-size: 0.95rem;
+    }
+    
+    .benefit-list ul li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .benefit-list ul li:last-child {
+      border-bottom: none;
+    }
+    
+    .benefit-list ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #28a745;
+      font-weight: bold;
+    }
+    
+    .multimodal-box {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .multimodal-box h3 {
+      color: #2e7d32;
+      margin-bottom: 12px;
+    }
+    
+    .combo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .combo-item {
+      background: white;
+      padding: 12px 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    
+    .combo-item .icons {
+      font-size: 1.3rem;
+      min-width: 60px;
+    }
+    
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    .column {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    
+    .column h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #495057;
+    }
+    
+    .column ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    
+    .column ul li {
+      padding: 5px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    
+    .column ul li::before {
+      content: "•";
+      position: absolute;
+      left: 5px;
+      color: #e91e63;
+      font-weight: bold;
+    }
+    
+    .column.green { background: #d4edda; }
+    .column.green h3 { color: #155724; }
+    .column.green ul li::before { color: #28a745; }
+    
+    .column.red { background: #f8d7da; }
+    .column.red h3 { color: #721c24; }
+    .column.red ul li::before { color: #dc3545; }
+    
+    .tip-box {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border: 1px solid #2196f3;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .tip-box h3 {
+      color: #1565c0;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    
+    .tip-box p {
+      font-size: 0.9rem;
+      color: #1565c0;
+    }
+    
+    .discovery-box {
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .discovery-box h3 {
+      color: #e65100;
+      margin-bottom: 10px;
+    }
+    
+    .discovery-box ol {
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+    
+    .discovery-box ol li {
+      padding: 5px 0;
+    }
+    
+    .action-box {
+      background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .action-box h3 {
+      margin-bottom: 10px;
+    }
+    
+    .action-box p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+    
+    .footer {
+      background: #f8f9fa;
+      padding: 15px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+    
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; max-width: 100%; }
+    }
+    
+    @media (max-width: 500px) {
+      .two-columns { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚌 Les Transports en Commun</h1>
+      <div class="subtitle">Du temps pour soi, sans le stress de la route</div>
+    </div>
+    
+    <div class="content">
+      <div class="stat-box">
+        <div class="number">~30 g CO₂/km</div>
+        <div>Soit <strong>6 fois moins</strong> qu'une voiture solo (190 g/km). Et votre employeur rembourse <strong>50% de l'abonnement</strong> (obligation légale).</div>
+      </div>
+      
+      <div class="section">
+        <h2>💰 Les avantages concrets</h2>
+        <div class="benefit-list">
+          <ul>
+            <li><strong>50% de remboursement</strong> obligatoire par l'employeur</li>
+            <li><strong>Temps récupéré</strong> : lire, écouter des podcasts, travailler</li>
+            <li><strong>Zéro stress parking</strong> : plus de recherche de place</li>
+            <li><strong>Coût fixe prévisible</strong> : fini les pleins surprise</li>
+            <li><strong>Moins de fatigue</strong> : vous n'êtes pas au volant</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="multimodal-box">
+        <h3>🔗 La multimodalité : combiner les modes</h3>
+        <div class="combo-list">
+          <div class="combo-item">
+            <span class="icons">🚴 + 🚆</span>
+            <span><strong>Vélo + Train</strong> : idéal pour les trajets de 15-40 km</span>
+          </div>
+          <div class="combo-item">
+            <span class="icons">🚗 + 🚆</span>
+            <span><strong>Voiture + Train</strong> : parking relais (P+R) puis train</span>
+          </div>
+          <div class="combo-item">
+            <span class="icons">🚌 + 🚶</span>
+            <span><strong>Bus + Marche</strong> : 10-15 min de marche = santé bonus</span>
+          </div>
+          <div class="combo-item">
+            <span class="icons">🛴 + 🚇</span>
+            <span><strong>Trottinette + Métro</strong> : pliable, pratique, rapide</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="section">
+        <h2>🤔 Les freins classiques... et leurs solutions</h2>
+        <div class="two-columns">
+          <div class="column red">
+            <h3>❌ Les freins</h3>
+            <ul>
+              <li>"C'est plus long qu'en voiture"</li>
+              <li>"Il n'y a pas de ligne directe"</li>
+              <li>"Les horaires ne correspondent pas"</li>
+              <li>"C'est bondé aux heures de pointe"</li>
+            </ul>
+          </div>
+          <div class="column green">
+            <h3>✅ Les solutions</h3>
+            <ul>
+              <li>Comptez le temps de parking + stress</li>
+              <li>Vélo en rabattement (dernier km)</li>
+              <li>Horaires décalés si possible</li>
+              <li>Horaires flexibles (éviter 8h-9h)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="discovery-box">
+        <h3>🔍 Découvrir votre offre TC locale</h3>
+        <ol>
+          <li>Cherchez "[votre ville] + transports" sur Google</li>
+          <li>Téléchargez l'app de votre réseau local</li>
+          <li>Testez le calculateur d'itinéraire avec votre trajet domicile-travail</li>
+          <li>Repérez les parkings relais (P+R) à proximité</li>
+        </ol>
+      </div>
+      
+      <div class="tip-box">
+        <h3>💡 L'essai gratuit</h3>
+        <p>Beaucoup de réseaux proposent des <strong>journées découverte gratuites</strong> ou des tarifs réduits le premier mois. Testez un jour où vous n'avez pas de contraintes horaires fortes pour vous faire une vraie idée.</p>
+      </div>
+      
+      <div class="action-box">
+        <h3>🎯 La question à vous poser</h3>
+        <p>Avez-vous vérifié récemment l'offre de transport en commun sur votre trajet ? <strong>Les réseaux évoluent</strong> — une ligne a peut-être été créée depuis.</p>
+      </div>
+    </div>
+    
+    <div class="footer">
+      GoDifferent • Ateliers de mobilité durable • www.godifferent.fr
+    </div>
+  </div>
+</body>
+</html>
